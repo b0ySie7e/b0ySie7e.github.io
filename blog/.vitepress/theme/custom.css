@@ -6,8 +6,171 @@ div[class*='language-'] {
 div[class*='language-'] pre {
   overflow-x: visible !important;
   white-space: pre-wrap !important;
-  word-break: break-all !important;
+  /* "break-word" no participa en el cálculo de min-content: una línea
+     gigante sin espacios (p. ej. un payload con puros "|" y ".") no cuenta
+     como rompible para ese cálculo, así que el <pre> (y todo lo que está
+     dentro de la misma cadena flex, hasta la página) se estira para
+     "caber" esa palabra entera, aunque visualmente sí se vea algo de wrap.
+     "anywhere" sí cuenta como rompible ahí, así que nunca empuja el ancho
+     de la página. */
+  overflow-wrap: anywhere !important;
 }
+
+/* Bloques de código: más prolijos y con la etiqueta de lenguaje a color */
+.vp-doc div[class*='language-'] {
+  border-radius: 10px !important;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc div[class*='language-'] > span.lang {
+  color: var(--vp-c-brand-1) !important;
+  background: var(--vp-c-brand-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  top: 8px !important;
+  right: 44px !important;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  top: 8px !important;
+}
+/* Colorcitos por nivel de título dentro del contenido del artículo, para
+   distinguir de un vistazo en qué nivel de la jerarquía estás: rojo >
+   naranja > verde > celeste > azul, igual que la paleta de referencia. */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  font-weight: 800 !important;
+}
+
+.vp-doc h1 {
+  color: #dc2626;
+}
+
+.vp-doc h2 {
+  color: #c2410c;
+}
+
+.vp-doc h3 {
+  color: #15803d;
+}
+
+.vp-doc h4 {
+  color: #0369a1;
+}
+
+.vp-doc h5,
+.vp-doc h6 {
+  color: #4338ca;
+}
+
+.dark .vp-doc h1 {
+  color: #f87171;
+}
+
+.dark .vp-doc h2 {
+  color: #fb923c;
+}
+
+.dark .vp-doc h3 {
+  color: #4ade80;
+}
+
+.dark .vp-doc h4 {
+  color: #38bdf8;
+}
+
+.dark .vp-doc h5,
+.dark .vp-doc h6 {
+  color: #818cf8;
+}
+
+/* Botón para ocultar/mostrar la barra lateral (estilo Obsidian). Vive fuera
+   de .VPSidebar, en la franja del nav bar que queda vacía sobre ella, así
+   que no se mueve ni se tapa al colapsarla. Solo aplica en desktop: en
+   mobile la barra ya es un cajón que se abre/cierra con el hamburger de
+   VitePress. */
+.sidebar-toggle-btn {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  z-index: 100;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: var(--vp-c-bg-mute);
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+@media (min-width: 960px) {
+  .sidebar-toggle-btn {
+    display: flex;
+  }
+
+  .VPContent.has-sidebar {
+    transition: padding-left 0.25s ease;
+  }
+
+  .VPSidebar {
+    transition: opacity 0.25s ease, transform 0.25s ease !important;
+  }
+
+  html.sidebar-collapsed .VPSidebar {
+    opacity: 0 !important;
+    pointer-events: none;
+    transform: translateX(-100%) !important;
+  }
+
+  /* Con la barra oculta el contenido se expande a usar casi todo el ancho
+     liberado, en vez de seguir centrado con el margen de lectura normal
+     (que en pantallas anchas podía dejar cientos de px en blanco a cada
+     lado). Esto pisa también la regla de 1440px de VPContent.vue, que de
+     otro modo seguiría centrando el contenido con ese mismo margen ancho. */
+  html.sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  /* Esto solo no bastaba: el texto seguía angosto porque VPDoc.vue le pone
+     un max-width: 688px fijo a .content-container en cuanto la página tiene
+     el índice "On this page" (.has-aside), sin importar si la barra lateral
+     está o no. Ese tope es justamente lo que dejaba el hueco en blanco a
+     los costados del texto en vez de que este ocupara el espacio liberado. */
+  html.sidebar-collapsed .VPDoc.has-aside .content-container {
+    max-width: none !important;
+  }
+
+  /* La columna del logo/avatar en el nav (.VPNavBar .title) es
+     "background: transparent" a propósito en el theme por defecto: en
+     condiciones normales el fondo opaco de .VPSidebar, fijo justo detrás,
+     es el que la tapa. Al ocultar la barra ese fondo desaparece, y como el
+     contenido ahora se expande por debajo de esa misma columna, se veía el
+     texto del artículo asomando al desplazar la página justo detrás del
+     avatar. Le damos un fondo propio mientras está colapsada. */
+  html.sidebar-collapsed .VPNavBar.has-sidebar .title {
+    background-color: var(--vp-nav-bg-color) !important;
+  }
+}
+
 /* Jerarquía en el índice "On this page" */
 .VPDocOutlineItem a {
   display: block !important;
@@ -31,4 +194,80 @@ div[class*='language-'] pre {
   padding-left: 32px !important;
   font-size: 0.85em !important;
   color: var(--vp-c-text-3) !important;
+}
+
+/* Contenedor del diagrama mermaid: tamaño natural del SVG (lo fija el JS del
+   theme en px según su viewBox), con scroll si no entra en el ancho/alto
+   disponible. El tamaño en px lo pone fixMermaidSvgs() en theme/index.js. */
+.my-mermaid {
+  overflow: auto !important;
+  /* Si no se limita la altura, en un diagrama alto y ancho (p. ej. un
+     sequenceDiagram largo) la barra de scroll horizontal queda al fondo
+     de todo el diagrama, a cientos de píxeles de distancia. Con un tope
+     de altura, ambas barras quedan siempre a la vista. */
+  max-height: 75vh !important;
+  padding: 16px !important;
+  text-align: center !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.my-mermaid svg {
+  display: inline-block !important;
+}
+
+/*
+ * Mermaid mide sus etiquetas (foreignObject) fuera del documento, con las
+ * reglas por defecto del navegador. Pero el `<p>` que genera cae dentro de
+ * `.vp-doc`, así que la regla global `.vp-doc p { line-height: ... }` de
+ * VitePress se le aplica después de insertarlo, cambiándole la altura de
+ * línea respecto a la que Mermaid ya usó para calcular la caja del nodo.
+ * Resultado: el texto no entra en la caja y se corta. Igualamos aquí el
+ * line-height y el margin al que Mermaid asume (1.5 y 0) para que la caja
+ * calculada y la caja final coincidan.
+ */
+.vp-doc .my-mermaid p {
+  margin: 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Botones de zoom (+ / reset / -) flotantes sobre cada diagrama */
+.mermaid-zoom-wrap {
+  position: relative;
+  margin: 1rem 0;
+}
+
+.mermaid-zoom-wrap .my-mermaid {
+  margin: 0 !important;
+}
+
+.mermaid-zoom-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+}
+
+.mermaid-zoom-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mermaid-zoom-btn:hover {
+  background: var(--vp-c-bg-mute);
+  border-color: var(--vp-c-brand-1);
 }

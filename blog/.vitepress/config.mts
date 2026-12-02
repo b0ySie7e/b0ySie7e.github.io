@@ -1,10 +1,17 @@
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
-export default defineConfig({
+export default withMermaid(defineConfig({
   title: "b0ysie7e",
   base: '/',
   ignoreDeadLinks: true,
   description: "Write ups y Notas de pentesting",
+  markdown: {
+    theme: {
+      light: 'github-light',
+      dark: 'dracula',
+    },
+  },
   head: [
     [
       'script',
@@ -19,12 +26,49 @@ export default defineConfig({
       gtag('config', 'G-22EPEZJKXV');`
     ]
   ],
+  mermaid: {
+    securityLevel: 'loose',
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#DBEAFE',
+      primaryBorderColor: '#3B82F6',
+      primaryTextColor: '#1E3A8A',
+      secondaryColor: '#DCFCE7',
+      tertiaryColor: '#F1F5F9',
+      lineColor: '#64748B',
+      clusterBkg: '#F1F5F9',
+      clusterBorder: '#94A3B8',
+      noteBkgColor: '#FEF3C7',
+      noteBorderColor: '#F59E0B',
+      noteTextColor: '#78350F',
+      actorBkg: '#DBEAFE',
+      actorBorder: '#3B82F6',
+      actorTextColor: '#1E3A8A',
+      signalColor: '#475569',
+      signalTextColor: '#1E293B',
+      labelBoxBkgColor: '#DCFCE7',
+      labelBoxBorderColor: '#16A34A',
+      loopTextColor: '#14532D',
+    },
+  },
+  mermaidPlugin: {
+    class: 'mermaid my-mermaid',
+  },
+
   vite: {
     build: {
       rollupOptions: {
         external: ['/pagefind/pagefind-ui.js']
       }
-    }
+    },
+    optimizeDeps: {
+      // mermaid carga estos paquetes CJS vía import() dinámico (motor de layout
+      // elk y el plugin de duration para gantt). Vite no los detecta al escanear,
+      // así que nunca pasan por la conversión CJS->ESM y el navegador falla con
+      // "does not provide an export named 'default'". Forzamos su pre-bundling.
+      include: ['mermaid', 'dayjs', 'dayjs/plugin/duration', 'elkjs/lib/elk.bundled.js'],
+    },
   },
   themeConfig: {
     logo: 'https://avatars.githubusercontent.com/u/78715318',
@@ -726,6 +770,11 @@ export default defineConfig({
                     {text: 'Unsafe Consumption of APIs',link: '/notas/cheatsheet/2.pentesting_web/11.API/10.Unsafe Consumption of APIs'}
                   ],
                 },
+                { text: 'Cómo funciona HTTP', link: 'notas/cheatsheet/2.pentesting_web/13.como-funciona-http/1.como-funciona-http' },
+                { text: 'Host Headers Attacks', link: 'notas/cheatsheet/2.pentesting_web/14.Host headers Attacks/1.HostheadersAttacks.md' },
+                { text: 'Race Conditions', link: 'notas/cheatsheet/2.pentesting_web/15.Race conditions/15.RaceConditions.md' },
+                { text: 'Http Request Smuggle', link: 'notas/cheatsheet/2.pentesting_web/16.Http request smuggle/1.Http request smuggle.md' },
+
               ]
             },
             {
@@ -933,4 +982,4 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/b0ysie7e' }
     ]
   }
-})
+}))
