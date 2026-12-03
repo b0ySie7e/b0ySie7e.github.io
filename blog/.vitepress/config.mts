@@ -956,16 +956,29 @@ export default withMermaid(defineConfig({
         {
           text: 'Assembly',
           items: [
-            { 
-              text: 'ASM Ofensivo x86_64 — Fundamentos y Shellcoding',
+            {
+              text: '1. Registros',
               collapsed: true,
               items: [
-                {text: 'Registros x86_64', link: '/malware/assembly/1.registros'},
-                {text: 'Instrucciones Básicas', link: '/malware/assembly/2.Instrucciones'},
-                {text: 'Control de Flujo', link: '/malware/assembly/3.control-flujo'},
-                {text: 'Stack, Syscalls y Funciones', link: '/malware/assembly/4.stack-funciones'},
-                {text: 'Shellcoding', link: '/malware/assembly/5.shellcoding'},
-                {text: 'GDB / GEF', link: '/malware/assembly/6.gdb'}
+                {text: 'Registros del CPU: 32 y 64 bits', link: '/malware/assembly/1.Registros/1. Introducción a los Registros (Registers)'},
+              ]
+            },
+            {
+              text: '2. x32bits',
+              collapsed: true,
+              items: [
+                {text: 'La instrucción MOV', link: '/malware/assembly/2. x32bits/1.instrucción MOV'},
+                {
+                  text: 'Operaciones Aritméticas',
+                  collapsed: true,
+                  items: [
+                    {text: 'Instrucción ADD', link: '/malware/assembly/2. x32bits/2.Operaciones Aritmeticas/1. Instrucción ADD'},
+                    {text: 'Instrucción SUB', link: '/malware/assembly/2. x32bits/2.Operaciones Aritmeticas/2. Instrucción SUB'},
+                    {text: 'Instrucciones INC y DEC', link: '/malware/assembly/2. x32bits/2.Operaciones Aritmeticas/3. Instrucciones INC y DEC'},
+                    {text: 'Instrucción MUL', link: '/malware/assembly/2. x32bits/2.Operaciones Aritmeticas/4. Instrucción MUL'},
+                    {text: 'Instrucción DIV', link: '/malware/assembly/2. x32bits/2.Operaciones Aritmeticas/5. Instrucción DIV'},
+                  ]
+                },
               ]
             },
           ]
